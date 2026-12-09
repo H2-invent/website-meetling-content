@@ -7,7 +7,7 @@ related:
   - "/loesungen/behoerden"
   - "/sicherheit"
   - "/blog/smart-country-convention-2026-sichere-kommunikation-fuer-kommunen"
-image: ./header.png
+image: ./Meetling beim Univention Summit 2027.png
 imageAlt: "Skizzenhafte Illustration einer Veranstaltung in einer Industriehalle mit Menschen im Gespräch, einem Videokonferenzbildschirm sowie den Logos von meetling und Univention Summit."
 author: "Emanuel Holzmann"
 ---
