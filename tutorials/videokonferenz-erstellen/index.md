@@ -4,7 +4,7 @@ description: "Planen Sie Ihre Videokonferenzen stressfrei! Datum, Agenda, Dauer 
 date: 2026-01-25
 tags: ["tutorial", "meetling"]
 order: 10
-image: ./konferenz-erstellen_1.gif
+image: ./Neue-Konferenz-erstellen.gif
 imageAlt: "Wie erstellt man eine Videokonferenz?"
 preview: ./konferenz-erstellen_1-preview.jpg
 previewAlt: "Wie erstellt man eine Videokonferenz?"
