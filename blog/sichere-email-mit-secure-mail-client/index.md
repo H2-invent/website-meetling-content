@@ -1,12 +1,12 @@
 ---
 title: "Sicherer Open-Source-Mailclient: E-Mail unter eigener Kontrolle"
 description: "H2 invent verbindet einen sicheren Open-Source-Mailclient mit eigenem Relay, geschützter Mailanzeige und verschlüsselter lokaler Ablage."
-date: 2026-12-21
+date: 2026-12-22
 tags: ["E-Mail-Sicherheit", "Open Source", "Digitale Souveränität", "KI-Generiert"]
 related:
   - "/blog/open-source-videokonferenz-digitale-souveraenitaet"
-image: ./header(5).png
-imageAlt: "Skizzenzeichnung eines Laptops mit Mailansicht, einer verschlossenen Box und zweier Server, zwischen denen geschlossene Briefumschläge durch einen Tunnel geleitet werden."
+image: ./header.png
+imageAlt: "Relay-Einstellungen mit aktivierter Weiterleitung, fiktiver Serveradresse und einem als ungültig gekennzeichneten Beispieltoken."
 author: "Emanuel Holzmann"
 ---
 
@@ -22,6 +22,12 @@ Den [Secure Mailclient](https://github.com/h2-invent-smc/secure-mail-client) und
 
 Die Aufgaben verteilen sich auf zwei Bausteine: Der Client übernimmt die Arbeit mit Nachrichten, Terminen und Kontakten. Das Relay führt die dafür benötigten Verbindungen über eine Infrastruktur, die das Unternehmen selbst betreiben kann. Vorhandene Mail-, Kalender- und Kontaktserver bleiben die jeweiligen Zielsysteme. Das Relay ersetzt diese Dienste nicht, sondern vermittelt die Verbindungen zwischen ihnen und dem Client.
 
+## Mail, Kalender und Kontakte im selben Fenster
+
+Über die Bereiche „Mail“, „Kalender“ und „Kontakte“ wechseln Sie innerhalb des Clients zwischen Postfach, Terminplanung und Adressbuch. Die Kalenderansicht ergänzt das Postfach um eine Monatsübersicht. Das folgende Bild zeigt sie mit fiktiven Kalendern und Beispielterminen.
+
+![Monatsansicht des Secure Mailclients mit farblich unterschiedenen Beispielkalendern und fiktiven Terminen im Tagesraster.](./kalender.png)
+
 ## Eigenes Mail-Relay: Verbindungen steuern, Inhalte geschützt lassen
 
 Ein Relay ist eine Zwischenstation für Netzwerkverbindungen. Das Unternehmen kann vorgeben, welche Server und Ports darüber erreichbar sein dürfen. So lassen sich beispielsweise der eigene Mailserver sowie freigegebene Kalender- und Kontaktserver als erlaubte Ziele festlegen.
@@ -30,6 +36,10 @@ Die Verschlüsselung zum jeweiligen Zielserver beginnt im Client und endet erst 
 
 Die Freigabeliste bestimmt, welche Zielserver der Client erreichen darf: Nur wenn die IT erlaubte Hostnamen ausdrücklich hinterlegt, begrenzt das Relay die Verbindungen auf diese Ziele. Ohne eine solche Liste schränkt es die Hostnamen nicht ein. Die entsprechenden Einstellungen beschreibt die [Relay-Dokumentation](https://github.com/h2-invent-smc/secure-mail-relay/blob/2229d68aade50327f31e935085e6a23ad452802b/README.md#konfiguration).
 
+Die Relay-Einstellungen bündeln Verbindungsadresse, Zugang und den Abruf der Kontokonfiguration. Die Abbildung verwendet eine fiktive Serveradresse und einen ungültigen Beispieltoken.
+
+![Relay-Einstellungen mit aktivierter Weiterleitung, der Beispieladresse wss://relay.example.org/v1/tunnel und einem ausdrücklich ungültigen Beispieltoken.](./header.png)
+
 Dieser Schutz reicht vom Client bis zum jeweiligen Server. Für eine zusätzliche Verschlüsselung der Nachricht selbst unterstützt der Mailclient OpenPGP, sofern die erforderlichen Schlüssel vorhanden sind.
 
 ## Verbindliche Datenwege für Unternehmen
@@ -37,6 +47,10 @@ Dieser Schutz reicht vom Client bis zum jeweiligen Server. Für eine zusätzlich
 Der Relay-Betrieb ist zunächst eine wählbare Einstellung. Übernimmt der Client erfolgreich vom Relay bereitgestellte Konten, legt er den Relay-Zugang fest. Nach dem vorgesehenen Neustart können Nutzer seine Adresse und die Nutzung des Relays über die Client-Einstellungen nicht mehr ändern oder abschalten.
 
 Ist das aktivierte Relay nicht erreichbar, weicht der Client nicht automatisch auf eine direkte Verbindung zum Zielserver aus. Die betroffene Verbindung scheitert. Eine Störung führt damit nicht unbemerkt an dem vorgesehenen Verbindungsweg vorbei. Dieses Verhalten setzt die [Relay-Steuerung des Clients](https://github.com/h2-invent-smc/secure-mail-client/blob/2f49c52387b90f004c308b94aac01bbb34bb7657/src-tauri/src/relay.rs) um.
+
+Der Verbindungsstatus steht in der Fußzeile. Ein grüner Punkt und der Text „Relay verbunden“ zeigen den verbundenen Zustand an.
+
+![Ausschnitt aus der Fußzeile mit Schloss-Symbol, grünem Statuspunkt, dem Text „Relay verbunden“ und einem Zahnrad für die Einstellungen.](./relay-status.png)
 
 Die Weiterleitung umfasst neben Mailabruf und Versand auch clientinterne Verbindungen für Kalender, Kontakte, Online-Schlüsselsuche, ausdrücklich nachgeladene Bilder und Updates. Für verbindliche Vorgaben im Unternehmen gehören passende Geräte- und Netzwerkregeln dazu: Eine Einstellung innerhalb des Clients ersetzt keine Absicherung des Betriebssystems.
 
@@ -49,6 +63,10 @@ Diese Ansicht läuft in einem abgeschirmten Bereich, einer sogenannten Sandbox. 
 Externe Bilder lädt der Client erst auf ausdrücklichen Wunsch. Das bloße Öffnen einer Nachricht löst dadurch keinen Abruf solcher Bilder aus. Wer ein externes Bild bewusst nachlädt, kann dem Zielserver allerdings weiterhin ein Abrufsignal geben.
 
 Auch Links öffnet der Client nicht unmittelbar aus dem Mailinhalt. Er zeigt das Ziel außerhalb der Nachricht an und übergibt es erst nach Bestätigung an den Systembrowser. Für dessen anschließende Verbindungen gelten die Regeln des Browsers und der Unternehmensumgebung.
+
+![Mailansicht mit Beispielkonto, fiktiver Nachricht von Kim Muster, separater Linkliste und Hinweis auf die abgeschottete HTML-Darstellung.](./mailansicht.png)
+
+Die Mailansicht trennt Ordner, Nachrichtenliste und Lesebereich. Im Bild enthält die geöffnete Beispielnachricht einen Anhang und einen Weblink. Der Hinweis über dem Lesebereich erläutert die abgeschottete HTML-Ansicht; die separate Linkliste zeigt die Ziele außerhalb des Nachrichtentextes. Sämtliche Kontodaten und Nachrichteninhalte im Bild sind fiktiv.
 
 ## Lokale Maildaten gehören in einen geschützten Tresor
 
